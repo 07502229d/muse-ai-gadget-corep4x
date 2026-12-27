@@ -40,3 +40,9 @@ git apply patches/corep4x-current-full.patch
 ```
 
 The patch touches 30 files: CoreP4X board support, ST7102 display and CST3xx touch components, audio pin fixes, CJK Unifont, realtime voice, and the bottom-right green/red Call button. Configure your own SDK token through the official secure flow before building; do not commit it.
+
+## 繁體中文簡介
+本項目將 Muse Gadget SDK 移植到 M5Stack CoreP4X（ESP32-P4 加 Stamp-AddOn C6），已於 2026 年 12 月 26 日在真實硬件上驗證：成功配對、Wi-Fi 與 WebSocket 連線穩定、即時語音通話可用廣東話對答、右下角綠色 Call 掣通話中變紅色 End 收線、CJK Unifont 支援繁體、簡體及廣東話字。字幕偶爾出現簡體，屬雲端文字來源問題，字型本身支援繁體。
+
+## 简体中文简介
+本项目将 Muse Gadget SDK 移植到 M5Stack CoreP4X（ESP32-P4 加 Stamp-AddOn C6），已于 2026 年 12 月 26 日在真实硬件上验证：成功配对、Wi-Fi 与 WebSocket 连接稳定、实时语音通话可用广东话对答、右下角绿色 Call 按钮通话中变红色 End 挂断、CJK Unifont 支持繁体、简体及广东话字。字幕偶尔出现简体，属于云端文字来源问题，字体本身支持繁体。
