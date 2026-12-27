@@ -1,4 +1,4 @@
-# ESP32 AI Dice — M5Stack CoreP4X Muse Gadget Port
+# Muse AI Gadget — M5Stack CoreP4X Port
 
 A working port of the Muse Gadget SDK to the M5Stack CoreP4X (ESP32-P4 + Stamp-AddOn C6), verified on real hardware on 2026-12-26.
 
