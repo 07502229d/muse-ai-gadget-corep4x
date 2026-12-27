@@ -1,5 +1,7 @@
 # Muse AI Gadget — M5Stack CoreP4X Port
 
+
+> Unofficial community port. Not affiliated with or endorsed by Meta or the Muse team.
 A working port of the Muse Gadget SDK to the M5Stack CoreP4X (ESP32-P4 + Stamp-AddOn C6), verified on real hardware on 2026-12-26.
 
 ## Status (verified on device)
