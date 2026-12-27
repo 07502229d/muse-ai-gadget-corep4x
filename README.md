@@ -1,4 +1,4 @@
-# Muse AI Gadget — M5Stack CoreP4X 移植版
+# Muse AI Gadget — M5Stack CoreP4X 移植版 v1
 
 > 非官方社群移植版，與 Meta 或 Muse 團隊冇任何關聯。
 
