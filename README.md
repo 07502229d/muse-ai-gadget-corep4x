@@ -45,6 +45,8 @@ patch 共改動 30 個檔案：CoreP4X 板級支援、ST7102 顯示與 CST3xx �
 
 ## 简体中文
 
+> 非官方社群移植版，与 Meta 或 Muse 团队没有任何关联。
+
 本项目将 Muse Gadget SDK 移植到 M5Stack CoreP4X（ESP32-P4 加 Stamp-AddOn C6），已于 2026 年 12 月 26 日在真实硬件上验证。
 
 ### 现况（真机验证）
