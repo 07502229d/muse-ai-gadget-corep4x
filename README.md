@@ -31,3 +31,12 @@ No tokens, credentials, Wi-Fi details, personal paths, logs, or firmware binarie
 ## Next steps
 1. SD storage implementation (apps, avatar clips, recordings, cache on card; boot/pairing/token stay internal).
 2. Dual-account setting prototype.
+
+## How to apply
+Clone the upstream Muse Gadget SDK, then apply the full patch from the SDK root:
+
+```bash
+git apply patches/corep4x-current-full.patch
+```
+
+The patch touches 30 files: CoreP4X board support, ST7102 display and CST3xx touch components, audio pin fixes, CJK Unifont, realtime voice, and the bottom-right green/red Call button. Configure your own SDK token through the official secure flow before building; do not commit it.
