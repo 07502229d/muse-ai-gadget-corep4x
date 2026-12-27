@@ -85,3 +85,44 @@ patch 共改动 30 个文件：CoreP4X 板级支持、ST7102 显示与 CST3xx �
 ### 下一步
 1. SD 存储实施（apps、头像视频、录音、缓存放卡；开机、配对、token 留机身）。
 2. 双账户设置原型。
+
+## English
+
+A working port of the Muse Gadget SDK to the M5Stack CoreP4X (ESP32-P4 + Stamp-AddOn C6), verified on real hardware on 2026-12-26.
+
+### Status (verified on device)
+- Paired successfully; Wi-Fi and WebSocket stay up, BLE advertising stops after pairing.
+- Realtime voice call works: Cantonese speech out, microphone in.
+- Green Call button at bottom-right; turns red (End) during a call.
+- CJK Unifont compiled in, supporting Traditional Chinese, Simplified Chinese, and Cantonese characters.
+- Firmware 4,001,792 bytes; OTA slot headroom 192,512 bytes (4.59%).
+- Heap baseline: internal ~168K free, PSRAM ~28,517K free, no panics.
+
+### Known issues
+- Captions may render in Simplified Chinese; the font itself supports Traditional Chinese.
+- Avatar is a still image (no animation yet).
+- Call quality depends on Wi-Fi signal.
+
+### Contents
+- `patches/corep4x-current-full.patch` — full current source patch.
+- `patches/tap-avatar-call.patch` — tap-avatar-to-call step only.
+- `docs/sd-storage-plan.md` — SD card second-tier storage design (not yet implemented).
+- `docs/cjk-font-coverage.md` — Unifont vs Noto Sans TC coverage test.
+- `docs/sdk-diff-notes.md` — upstream SDK difference notes.
+- `docs/font-comparison.png` — font comparison image.
+
+### How to apply
+Clone the upstream Muse Gadget SDK, then apply the full patch from the SDK root:
+
+```bash
+git apply patches/corep4x-current-full.patch
+```
+
+The patch touches 30 files: CoreP4X board support, ST7102 display and CST3xx touch components, audio pin fixes, CJK Unifont, realtime voice, and the bottom-right green/red Call button. Configure your own SDK token through the official secure flow before building; do not commit it.
+
+### Privacy
+No tokens, credentials, Wi-Fi details, personal paths, logs, or firmware binaries are included.
+
+### Next steps
+1. SD storage implementation (apps, avatar clips, recordings, cache on card; boot/pairing/token stay internal).
+2. Dual-account setting prototype.
