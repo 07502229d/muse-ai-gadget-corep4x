@@ -1,0 +1,31 @@
+# ESP32 AI Dice — M5Stack CoreP4X Muse Gadget Port
+
+A working port of the Muse Gadget SDK to the M5Stack CoreP4X (ESP32-P4 + Stamp-AddOn C6), verified on real hardware on 2026-12-26.
+
+## Status (verified on device)
+- Paired successfully; Wi-Fi and WebSocket stay up, BLE advertising stops after pairing.
+- Realtime voice call works: Cantonese speech out, microphone in.
+- Green Call button at bottom-right; turns red (End) during a call.
+- CJK Unifont compiled in for Traditional Chinese / Cantonese characters.
+- Firmware 4,001,792 bytes; OTA slot headroom 192,512 bytes (4.59%).
+- Heap baseline: internal ~168K free, PSRAM ~28,517K free, no panics.
+
+## Known issues
+- Captions may render in Simplified Chinese.
+- Avatar is a still image (no animation yet).
+- Call quality depends on Wi-Fi signal.
+
+## Contents
+- `patches/corep4x-current-full.patch` — full current source patch against the SDK base.
+- `patches/tap-avatar-call.patch` — tap-avatar-to-call step only.
+- `docs/sd-storage-plan.md` — SD card second-tier storage design (not yet implemented).
+- `docs/cjk-font-coverage.md` — Unifont vs Noto Sans TC coverage test.
+- `docs/sdk-diff-notes.md` — upstream SDK difference notes.
+- `docs/font-comparison.png` — font comparison image.
+
+## Privacy
+No tokens, credentials, Wi-Fi details, personal paths, logs, or firmware binaries are included. Build with your own SDK token through the official secure flow; never commit it.
+
+## Next steps
+1. SD storage implementation (apps, avatar clips, recordings, cache on card; boot/pairing/token stay internal).
+2. Dual-account setting prototype.
