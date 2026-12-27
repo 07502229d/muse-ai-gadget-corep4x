@@ -1,0 +1,109 @@
+diff --git a/esp32/components/muse/muse_input.c b/esp32/components/muse/muse_input.c
+index 0d6d8aa..261e95b 100644
+--- a/esp32/components/muse/muse_input.c
++++ b/esp32/components/muse/muse_input.c
+@@ -516,7 +516,7 @@ static volatile bool s_nap_now;   /* ">nap": asleep, as if on battery, nap witho
+  * muse_wheel.h): its own time, so the hold threshold counts from the press.
+  * Input task only; 0: now. */
+ static int64_t s_post_at_us;
+-#if CONFIG_MUSE_REALTIME_VOICE_CALL_HOOKS
++#if CONFIG_MUSE_REALTIME_VOICE
+ static bool s_post_touch;   /* the talk press being posted came from the screen or a touch pad */
+ #endif
+ 
+@@ -524,7 +524,7 @@ static void post(muse_ptt_t type, bool wake)
+ {
+     muse_input_event_t ev = { .type = type, .wake = wake, .epoch = muse_input_call_epoch(),
+                               .at_us = s_post_at_us ? s_post_at_us : esp_timer_get_time() };
+-#if CONFIG_MUSE_REALTIME_VOICE_CALL_HOOKS
++#if CONFIG_MUSE_REALTIME_VOICE
+     ev.touch = type == MUSE_PTT_DOWN && s_post_touch;
+ #endif
+     if (type == MUSE_PTT_DOWN) {
+@@ -2281,11 +2281,11 @@ static void input_task(void *arg)
+ #if !CONFIG_MUSE_UI_FREEINK
+             s_post_at_us = s_capacitive_press_at_us;   /* a pad's held press: its contact start, as the wheel's */
+ #endif
+-#if CONFIG_MUSE_REALTIME_VOICE_CALL_HOOKS
++#if CONFIG_MUSE_REALTIME_VOICE
+             s_post_touch = (touch & MUSE_BTN_TALK_PRESS) != 0;   /* a touch's press (with a key's too: a touch's) */
+ #endif
+             talk_button(ev);
+-#if CONFIG_MUSE_REALTIME_VOICE_CALL_HOOKS
++#if CONFIG_MUSE_REALTIME_VOICE
+             s_post_touch = false;
+ #endif
+             s_post_at_us = 0;
+diff --git a/esp32/components/muse/muse_input.h b/esp32/components/muse/muse_input.h
+index 7dcc51b..388ada2 100644
+--- a/esp32/components/muse/muse_input.h
++++ b/esp32/components/muse/muse_input.h
+@@ -53,7 +53,7 @@ typedef struct {
+     uint32_t epoch;   /* a dropped call edge invalidates this and all older gestures */
+     uint32_t mark;    /* DOWN: its pending-call mark (muse_input_clear_call_pending), or 0 */
+     int64_t at_us;    /* when the edge was seen (esp_timer): the hold threshold counts from the press */
+-#if CONFIG_MUSE_REALTIME_VOICE_CALL_HOOKS
++#if CONFIG_MUSE_REALTIME_VOICE
+     bool touch;   /* DOWN: from the screen or a touch pad, where a press may turn out a swipe (never a hands-free
+                    * start, muse_voice_call_handsfree()) */
+ #endif
+diff --git a/esp32/components/muse/muse_voice.c b/esp32/components/muse/muse_voice.c
+index fbb7ff5..073ac8c 100644
+--- a/esp32/components/muse/muse_voice.c
++++ b/esp32/components/muse/muse_voice.c
+@@ -786,6 +786,8 @@ static bool keep_call(const muse_input_event_t *ev)
+ static int64_t s_press_at_us;
+ #if CONFIG_MUSE_REALTIME_VOICE_CALL_HOOKS
+ static bool s_press_wake;    /* a press got_event() took woke the screen: its hold isn't measured there */
++#endif
++#if CONFIG_MUSE_REALTIME_VOICE
+ static bool s_press_touch;   /* the press came from the screen or a touch pad (muse_input_event_t.touch) */
+ #endif
+ static void note_press(const muse_input_event_t *ev)
+@@ -793,6 +795,8 @@ static void note_press(const muse_input_event_t *ev)
+     s_press_at_us = ev->at_us ? ev->at_us : esp_timer_get_time();
+ #if CONFIG_MUSE_REALTIME_VOICE_CALL_HOOKS
+     s_press_wake = ev->wake;
++#endif
++#if CONFIG_MUSE_REALTIME_VOICE
+     s_press_touch = ev->touch;
+ #endif
+ }
+@@ -3480,20 +3484,28 @@ static void voice_task(void *arg)
+ #endif
+             if (!hold_gate(buzz)) {
+                 muse_input_clear_call_pending(s_press_mark);
+-                if (muse_input_take_touch_tap()) {
+-                    /* A tap on the home's hold region (Screen or Both): the
+-                     * happy bounce, no hint. */
+-                    muse_state_make_happy();
+-                    go_idle("");
++                bool touch_tap = muse_input_take_touch_tap();
+ #if CONFIG_MUSE_REALTIME_VOICE && !CONFIG_MUSE_BOARD_M5STACK_STOPWATCH_FAMILY
+-                /* Other boards retain tap-to-call beside holding for a note,
+-                 * for a press still of this input epoch (#311), over Wi-Fi. */
+-                } else if (wifi_route && s_press_input_epoch == muse_input_call_epoch() &&
+-                           muse_voice_call_ready()) {
++                /* Tap-to-call beside holding for a note, for a press still
++                 * of this input epoch (#311), over Wi-Fi. A board with no
++                 * talk key (touch_talk, e.g. CoreP4X) reaches a realtime
++                 * call only this way: a short tap on the home's hold
++                 * region (the avatar) starts the call, a hold still
++                 * records a voice note. */
++                if ((!s_press_touch || touch_tap) && wifi_route &&
++                    s_press_input_epoch == muse_input_call_epoch() &&
++                    muse_voice_call_ready()) {
++                    ESP_LOGI(TAG, "tap-to-call: starting realtime call (touch_tap=%d)", touch_tap);
+                     muse_wifi_power(MUSE_WIFI_FULL);
+                     run_call(false, 0);
+                     pre_reset();
++                } else
+ #endif
++                if (touch_tap) {
++                    /* A tap on the home's hold region (Screen or Both): the
++                     * happy bounce, no hint. */
++                    muse_state_make_happy();
++                    go_idle("");
+                 } else {
+                     too_short("Hold to talk");   /* a tap of the talk key: a hint (#283) */
+                 }
