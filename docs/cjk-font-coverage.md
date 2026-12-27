@@ -35,9 +35,3 @@ ESP32 骰仔字型覆蓋測試與穩定推薦
 3. 空間餘量：Noto TC 勝。約 770 KB 對約 1.2 MB，差約 430 KB。ota 槽字型前剩約 1.5 MB（Patrick 審計數字，未編譯實算）：Unifont 後剩約 0.3 MB，之後 WASM apps/animations 空間緊；Noto 後剩約 0.73 MB。呢個係 Unifont 唯一實質代價，要接受字型優先、apps 之後再排空間。
 4. 升版風險：Unifont 勝。用佢唔使升 SDK；用 Noto TC 要升 54 個 commit、重新套 CoreP4X overlay、全套回歸測試，一次過引入多個變量，違反一次一個變量原則。
 
-四、推薦同下一步（等使用者拍板，唔自行實施）
-- 揀 Unifont，維持今朝定案。穩定行先之下，覆蓋同免升版壓過靚字形同 430 KB 空間。
-- 之後獨立一輪：開 CONFIG_MUSE_CJK_FONT 只編譯，實算 flash 餘量，交 維護者 QC，使用者批准先刷一次，實機驗繁體/廣東話字幕。
-- 若日後 apps/animations 空間成為優先，再重估 Noto TC 或升版，唔好而家為慳空間犧牲廣東話覆蓋。
-
-證據檔：20261226_ESP32骰仔_字型對照圖.png（16px cell x3 放大；U 行係 Unifont 真 bitmap，N 行係本地 Noto Sans CJK TC 同尺寸渲染示意，紅框=缺字；Noto 行字形係示意，實際 4bpp 效果以編譯後實機為準）。
