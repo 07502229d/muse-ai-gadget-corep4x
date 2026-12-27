@@ -22,7 +22,6 @@
 ### 內容
 - `patches/corep4x-current-full.patch`：現行完整源碼 patch。
 - `patches/tap-avatar-call.patch`：短撳頭像開通話一步。
-- `docs/sd-storage-plan.md`：SD 卡第二層儲存設計（未實施）。
 - `docs/cjk-font-coverage.md`：Unifont 與 Noto Sans TC 覆蓋測試。
 - `docs/sdk-diff-notes.md`：官方 SDK 新版差異筆記。
 - `docs/font-comparison.png`：字型對照圖。
@@ -62,7 +61,6 @@ patch 共改動 30 個檔案：CoreP4X 板級支援、ST7102 顯示與 CST3xx �
 ### 内容
 - `patches/corep4x-current-full.patch`：现行完整源码 patch。
 - `patches/tap-avatar-call.patch`：短按头像开通话一步。
-- `docs/sd-storage-plan.md`：SD 卡第二层存储设计（未实施）。
 - `docs/cjk-font-coverage.md`：Unifont 与 Noto Sans TC 覆盖测试。
 - `docs/sdk-diff-notes.md`：官方 SDK 新版差异笔记。
 - `docs/font-comparison.png`：字体对照图。
@@ -100,7 +98,6 @@ A working port of the Muse Gadget SDK to the M5Stack CoreP4X (ESP32-P4 + Stamp-A
 ### Contents
 - `patches/corep4x-current-full.patch` — full current source patch.
 - `patches/tap-avatar-call.patch` — tap-avatar-to-call step only.
-- `docs/sd-storage-plan.md` — SD card second-tier storage design (not yet implemented).
 - `docs/cjk-font-coverage.md` — Unifont vs Noto Sans TC coverage test.
 - `docs/sdk-diff-notes.md` — upstream SDK difference notes.
 - `docs/font-comparison.png` — font comparison image.
