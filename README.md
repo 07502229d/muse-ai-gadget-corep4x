@@ -39,9 +39,6 @@ patch 共改動 30 個檔案：CoreP4X 板級支援、ST7102 顯示與 CST3xx �
 ### 私隱
 本倉不含 token、憑證、Wi-Fi 資料、個人路徑、log 或韌體二進制檔。
 
-### 下一步
-1. SD 儲存實施（apps、頭像影片、錄音、快取放卡；開機、配對、token 留機身）。
-2. 雙帳戶設定原型。
 
 ## 简体中文
 
@@ -82,9 +79,6 @@ patch 共改动 30 个文件：CoreP4X 板级支持、ST7102 显示与 CST3xx �
 ### 隐私
 本仓不含 token、凭据、Wi-Fi 资料、个人路径、log 或固件二进制文件。
 
-### 下一步
-1. SD 存储实施（apps、头像视频、录音、缓存放卡；开机、配对、token 留机身）。
-2. 双账户设置原型。
 
 ## English
 
@@ -123,6 +117,3 @@ The patch touches 30 files: CoreP4X board support, ST7102 display and CST3xx tou
 ### Privacy
 No tokens, credentials, Wi-Fi details, personal paths, logs, or firmware binaries are included.
 
-### Next steps
-1. SD storage implementation (apps, avatar clips, recordings, cache on card; boot/pairing/token stay internal).
-2. Dual-account setting prototype.
